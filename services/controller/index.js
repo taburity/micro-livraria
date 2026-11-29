@@ -42,6 +42,24 @@ app.get('/shipping/:cep', (req, res, next) => {
     );
 });
 
+
+app.get('/products/name/:name', (req, res, next) => {
+    // Chama método do microsserviço.
+    inventory.SearchProductByName(
+        { name: req.params.name },
+        (err, product) => {
+            // Se ocorrer algum erro de comunicação
+            // com o microsserviço, retorna para o navegador.
+            if (err) {
+                console.error(err);
+                res.status(500).send({ error: 'something failed :(' });
+            } else {
+                // Caso contrário, retorna o resultado do microsserviço
+                res.json(product);
+            }
+        }
+    );
+});
 /**
  * Inicia o router
  */
