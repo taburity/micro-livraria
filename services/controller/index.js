@@ -42,6 +42,20 @@ app.get('/shipping/:cep', (req, res, next) => {
     );
 });
 
+app.get('/products/name/:name', (req, res, next) => {
+    inventory.searchProductsByName(
+        { name: req.params.name },
+        (err, result) => {
+            if(err) {
+                console.error(err);
+                res.status(500).send({erro: 'something failed :('})
+            } else {
+                res.json(result);
+            }
+        }
+    )
+})
+
 /**
  * Inicia o router
  */
