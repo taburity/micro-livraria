@@ -16,8 +16,32 @@ app.get('/products', (req, res, next) => {
             res.status(500).send({ error: 'something failed :(' });
         } else {
             res.json(data.products);
-        }
+    }
     });
+});
+/**
+ * Consulta um produto pelo nome via InventoryService
+ */
+app.get('/products/name/:name', (req, res, next) => {
+    inventory.SearchProductByName(
+        { name: req.params.name },
+        (err, data) => {
+            if (err) {
+                console.error(err);
+                res.status(500).send({
+                    error: 'something failed :('
+                });
+            } else {
+                if (data.products.length === 0) {
+                    return res.status(404).json({
+                        error: 'Produto não encontrado'
+                    });
+                }
+
+                res.json(data.products[0]);
+            }
+        }
+    );
 });
 
 /**
