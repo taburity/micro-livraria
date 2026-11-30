@@ -48,3 +48,18 @@ app.get('/shipping/:cep', (req, res, next) => {
 app.listen(3000, () => {
     console.log('Controller Service running on http://127.0.0.1:3000');
 });
+
+
+app.get('/products/name/:name', (req, res, next) => {
+    inventory.SearchProductByName({ name: req.params.name }, (err, product) => {
+        if (err) {
+            console.error(err);
+            res.status(500).send({ error: 'something failed' });
+        } else {
+            res.json({
+                ...product,
+                student_name: 'Vitor Farias Lima',
+            });
+        }
+    });
+});
