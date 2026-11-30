@@ -20,6 +20,17 @@ app.get('/products', (req, res, next) => {
     });
 });
 
+app.get('/products/name/:name', (req, res, next) => {
+    inventory.SearchProductByName({ name: req.params.name }, (err, data) => {
+        if (err) {
+            console.error(err);
+            res.status(500).send({ error: 'something failed :(' });
+        } else {
+            res.json(data.products[0]);
+        }
+    });
+});
+
 /**
  * Consulta o frete de envio no ShippingService
  */
