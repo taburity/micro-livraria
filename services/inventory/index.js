@@ -20,6 +20,20 @@ server.addService(inventoryProto.InventoryService.service, {
             products: products,
         });
     },
+    SearchProductByName: (payload, callback) => {
+        const searchTerm = payload.request.name.toLowerCase();
+
+        const foundProducts = products
+            .filter((product) => product.name.toLowerCase().includes(searchTerm))
+            .map((product) => ({
+                ...product,
+                student_name: 'Ana',
+            }));
+
+        callback(null, {
+            products: foundProducts,
+        })
+    },
 });
 
 server.bindAsync('127.0.0.1:3002', grpc.ServerCredentials.createInsecure(), () => {
