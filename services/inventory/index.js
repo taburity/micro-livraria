@@ -20,6 +20,15 @@ server.addService(inventoryProto.InventoryService.service, {
             products: products,
         });
     },
+    SearchProductByName: (call, callback) => {
+        const nomeProduto = call.request.name.toLowerCase()
+        const produtosEncontrados = products.filter((product) =>
+            product.name.toLowerCase().includes(nomeProduto))
+        callback(null, {
+            products: produtosEncontrados,
+            student_name: "Max"
+        })
+    }
 });
 
 server.bindAsync('127.0.0.1:3002', grpc.ServerCredentials.createInsecure(), () => {
