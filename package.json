@@ -4,7 +4,7 @@
     "description": "Toy example of microservice",
     "main": "",
     "scripts": {
-        "start": "run-p start-frontend start-controller start-shipping start-inventory",
+        "start": "run-p start-frontend start-controller start-inventory",
         "start-controller": "nodemon services/controller/index.js",
         "start-shipping": "nodemon services/shipping/index.js",
         "start-inventory": "nodemon services/inventory/index.js",
@@ -35,5 +35,9 @@
         "serve": "^13.0.2",
         "nodemon": "^2.0.7",
         "npm-run-all": "^4.1.5"
+    },
+    "allowScripts": {
+        "protobufjs@6.11.2": true,
+        "nodemon@2.0.7": true
     }
 }

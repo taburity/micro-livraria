@@ -20,6 +20,29 @@ app.get('/products', (req, res, next) => {
     });
 });
 
+app.get('/products/name/:name', (req, res) => {
+    inventory.SearchProductByName(
+        { name: req.params.name },
+        (err, data) => {
+            if (err) {
+                console.error(err);
+                res.status(500).send({ error: 'something failed :(' });
+            } else {
+                const product = data.products[0];
+
+               if (product) {
+                   res.json({
+                       ...product,
+                       student_name: 'MARIA MIKAELLY VIEIRA BEZERRA'
+                   });
+               }else {
+                    res.status(404).send({ error: 'Product not found' });
+                }
+            }
+        }
+    );
+});
+
 /**
  * Consulta o frete de envio no ShippingService
  */
