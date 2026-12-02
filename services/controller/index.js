@@ -1,3 +1,4 @@
+
 const express = require('express');
 const shipping = require('./shipping');
 const inventory = require('./inventory');
@@ -37,6 +38,33 @@ app.get('/shipping/:cep', (req, res, next) => {
                     cep: req.params.cep,
                     value: data.value,
                 });
+            }
+        }
+    );
+});
+
+/**
+ * Pesquisa um produto pelo nome via InventoryService
+ */
+app.get('/products/name/:name', (req, res, next) => {
+    inventory.SearchProductByName(
+        {
+            name: req.params.name,
+        },
+        (err, data) => {
+            if (err) {
+                console.error(err);
+                res.status(500).send({
+                    error: 'something failed :('
+                });
+            } else {
+                if (data.products.length === 0) {
+                    return res.status(404).send({
+                        error: 'Product not found'
+                    });
+                }
+
+                res.json(data.products[0]);
             }
         }
     );

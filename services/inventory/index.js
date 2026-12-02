@@ -20,6 +20,28 @@ server.addService(inventoryProto.InventoryService.service, {
             products: products,
         });
     },
+
+    // Pesquisa produtos pelo nome, ignorando maiúsculas e minúsculas.
+    searchProductByName: (call, callback) => {
+        const nomePesquisado = call.request.name.toLowerCase();
+
+        const produtoEncontrado = products.find((produto) => {
+            return produto.name.toLowerCase() === nomePesquisado;
+        });
+
+        if (produtoEncontrado) {
+            callback(null, {
+                products: [{
+                    ...produtoEncontrado,
+                    student_name: 'KATHELEEN'
+                }]
+            });
+        } else {
+            callback(null, {
+                products: []
+            });
+        }
+    }
 });
 
 server.bindAsync('127.0.0.1:3002', grpc.ServerCredentials.createInsecure(), () => {
