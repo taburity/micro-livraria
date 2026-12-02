@@ -43,6 +43,24 @@ app.get('/shipping/:cep', (req, res, next) => {
 });
 
 /**
+- Consulta um produto pelo nome no InventoryService
+*/
+app.get('/products/name/:name', (req, res, next) => {
+    inventory.SearchProductByName(
+        { name: req.params.name },
+        (err, product) => {
+            if (err) {
+                console.error(err);
+                res.status(500).send({ error: 'something failed :(' });
+            } else {
+                res.json(product);
+            }
+        }
+    );
+});
+
+
+/**
  * Inicia o router
  */
 app.listen(3000, () => {
