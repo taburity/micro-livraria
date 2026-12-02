@@ -10,15 +10,29 @@ const packageDefinition = protoLoader.loadSync('proto/inventory.proto', {
 });
 
 const inventoryProto = grpc.loadPackageDefinition(packageDefinition);
-
 const server = new grpc.Server();
 
-// implementa os métodos do InventoryService
+// Implementa os métodos do InventoryService.
 server.addService(inventoryProto.InventoryService.service, {
     searchAllProducts: (_, callback) => {
         callback(null, {
-            products: products,
+            products: products.map((product) => ({
+                ...product,
+                student_name: 'Samyle',
+            })),
         });
+    },
+
+    searchProductByName: (call, callback) => {
+        const searchedName = (call.request.name || '').trim().toLowerCase();
+        const foundProducts = products
+            .filter((product) => product.name.toLowerCase() === searchedName)
+            .map((product) => ({
+                ...product,
+                student_name: 'Samyle',
+            }));
+
+        callback(null, { products: foundProducts });
     },
 });
 
