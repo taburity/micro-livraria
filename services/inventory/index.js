@@ -13,11 +13,25 @@ const inventoryProto = grpc.loadPackageDefinition(packageDefinition);
 
 const server = new grpc.Server();
 
-// implementa os métodos do InventoryService
 server.addService(inventoryProto.InventoryService.service, {
     searchAllProducts: (_, callback) => {
         callback(null, {
             products: products,
+        });
+    },
+
+    searchProductByName: (call, callback) => {
+        const name = call.request.name.toLowerCase();
+
+        const result = products
+            .filter(product => product.name.toLowerCase() === name)
+            .map(product => ({
+                ...product,
+                student_name: 'Gabrielly',
+            }));
+
+        callback(null, {
+            products: result,
         });
     },
 });
