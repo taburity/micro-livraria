@@ -21,6 +21,25 @@ app.get('/products', (req, res, next) => {
 });
 
 /**
+ * Busca um produto pelo nome via InventoryService
+ */
+app.get('/products/name/:name', (req, res, next) => {
+    inventory.SearchProductByName(
+        {
+            name: req.params.name,
+        },
+        (err, data) => {
+            if (err) {
+                console.error(err);
+                res.status(500).send({ error: 'something failed :(' });
+            } else {
+                res.json(data.products);
+            }
+        }
+    );
+});
+
+/**
  * Consulta o frete de envio no ShippingService
  */
 app.get('/shipping/:cep', (req, res, next) => {
