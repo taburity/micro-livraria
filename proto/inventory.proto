@@ -2,6 +2,7 @@ syntax = "proto3";
 
 service InventoryService {
     rpc SearchAllProducts(Empty) returns (ProductsResponse) {}
+    rpc SearchProductByName(Payload) returns (ProductsResponseAdded) {}
 }
 
 message Empty{}
@@ -17,4 +18,13 @@ message ProductResponse {
 
 message ProductsResponse {
     repeated ProductResponse products = 1;
+}
+
+message ProductsResponseAdded {
+    repeated ProductResponse products = 1;
+    string studentName = 2;
+}
+
+message Payload {
+    string name = 1;
 }

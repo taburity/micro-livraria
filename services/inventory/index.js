@@ -20,7 +20,21 @@ server.addService(inventoryProto.InventoryService.service, {
             products: products,
         });
     },
+    searchProductByName: ({ request }, callback) => {
+        const productByName = products.filter(
+            function (product) {
+                const cond = (product.name.toUpperCase() === request.name.toUpperCase());
+                return cond;
+            }
+        )
+        callback(null, {
+            products: productByName,
+            studentName: "Tayson",
+        });
+    }
+
 });
+
 
 server.bindAsync('127.0.0.1:3002', grpc.ServerCredentials.createInsecure(), () => {
     console.log('Inventory Service running at http://127.0.0.1:3002');
