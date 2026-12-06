@@ -1,3 +1,4 @@
+
 const express = require('express');
 const shipping = require('./shipping');
 const inventory = require('./inventory');
@@ -10,7 +11,7 @@ app.use(cors());
  * Retorna a lista de produtos da loja via InventoryService
  */
 app.get('/products', (req, res, next) => {
-    inventory.SearchAllProducts(null, (err, data) => {
+    inventory.searchAllProducts(null, (err, data) => {
         if (err) {
             console.error(err);
             res.status(500).send({ error: 'something failed :(' });
@@ -21,10 +22,29 @@ app.get('/products', (req, res, next) => {
 });
 
 /**
+ * Pesquisa um produto pelo nome via InventoryService
+ */
+app.get('/products/name/:name', (req, res, next) => {
+    inventory.searchProductByName(
+        {
+            name: req.params.name,
+        },
+        (err, product) => {
+            if (err) {
+                console.error(err);
+                res.status(500).send({ error: 'something failed :(' });
+            } else {
+                res.json(product.products);
+            }
+        }
+    );
+});
+
+/**
  * Consulta o frete de envio no ShippingService
  */
 app.get('/shipping/:cep', (req, res, next) => {
-    shipping.GetShippingRate(
+    shipping.getShippingRate(
         {
             cep: req.params.cep,
         },

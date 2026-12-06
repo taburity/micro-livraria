@@ -1,3 +1,4 @@
+
 const grpc = require('@grpc/grpc-js');
 const protoLoader = require('@grpc/proto-loader');
 const products = require('./products.json');
@@ -18,6 +19,23 @@ server.addService(inventoryProto.InventoryService.service, {
     searchAllProducts: (_, callback) => {
         callback(null, {
             products: products,
+        });
+    },
+
+    searchProductByName: (call, callback) => {
+        const name = call.request.name;
+
+        const resultado = products
+            .filter(product =>
+                product.name.toLowerCase().includes(name.toLowerCase())
+            )
+            .map(product => ({
+                ...product,
+                student_name: 'Ray José',
+            }));
+
+        callback(null, {
+            products: resultado,
         });
     },
 });
